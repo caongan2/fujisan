@@ -34,7 +34,14 @@
     document.querySelector('.brand').focus({ preventScroll: true });
   });
   document.querySelector('.quick').before(up);
-  const showUp = () => up.classList.toggle('on', scrollY > innerHeight * .8);
+  // Trên điện thoại chỉ hiện khi khách cuộn ngược lên hoặc đã tới cuối trang, để không che chữ đang đọc
+  const phone = matchMedia('(max-width:680px)');
+  let lastY = scrollY, goingUp = false;
+  const showUp = () => {
+    if (Math.abs(scrollY - lastY) > 6) { goingUp = scrollY < lastY; lastY = scrollY; }
+    const atEnd = scrollY + innerHeight > document.documentElement.scrollHeight - 80;
+    up.classList.toggle('on', scrollY > innerHeight * .8 && (!phone.matches || goingUp || atEnd));
+  };
   addEventListener('scroll', showUp, { passive: true });
   addEventListener('resize', showUp);
   showUp();

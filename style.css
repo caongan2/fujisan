@@ -129,7 +129,6 @@ figcaption{margin-top:12px;color:var(--muted);line-height:1.45}
 address .link{margin-right:24px}
 .quick{position:fixed;right:14px;bottom:20px;z-index:15;display:grid;gap:10px}
 .quick a{display:grid;place-items:center;width:56px;height:56px;border:2px solid var(--white);border-radius:50%;color:var(--white);text-decoration:none;box-shadow:0 6px 16px rgb(7 59 85/.4);transition:background-color .18s}
-.quick span{display:none}
 .quick b{font-size:.9375rem;font-weight:700}
 .quick .ic{width:24px;height:24px}
 .quick__zalo{background:#0062e6}
@@ -301,7 +300,6 @@ h3{font:600 1.375rem/1.35 var(--body);margin:clamp(44px,5vw,64px) 0 22px}
   .hero__in,.uses{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:680px){
-  body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
   .top .btn{display:none}
   .actions{margin-top:20px;gap:12px}
   .tryform__send .btn{width:100%}
@@ -331,10 +329,9 @@ h3{font:600 1.375rem/1.35 var(--body);margin:clamp(44px,5vw,64px) 0 22px}
   .back{padding:40px 24px}
   .back dl div{grid-template-columns:1fr}
   .designs{gap:24px}
-  .quick{inset:auto 0 0;z-index:20;grid-template-columns:1fr 1fr;gap:0;background:var(--petrol)}
-  .quick a{display:flex;align-items:center;justify-content:center;gap:10px;width:auto;height:auto;min-height:60px;padding:0 8px env(safe-area-inset-bottom);border:0;border-radius:0;box-shadow:none;font-weight:600;font-size:1.125rem}
-  .quick span{display:inline}
-  .quick b{display:none}
+  .quick{right:12px;bottom:calc(16px + env(safe-area-inset-bottom))}
+  .quick a{width:52px;height:52px}
+  .contact address{padding-right:60px}
 }
 /* Đang kéo màu thì gói khăn luôn nằm trong tầm nhìn */
 @media (max-width:960px) and (min-height:600px){
@@ -350,7 +347,7 @@ h3{font:600 1.375rem/1.35 var(--body);margin:clamp(44px,5vw,64px) 0 22px}
 .totop.on{opacity:1;visibility:visible;transform:none}
 .totop:hover{background:var(--petrol);color:#fff}
 .totop svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-@media (max-width:680px){.totop{right:14px;bottom:calc(74px + env(safe-area-inset-bottom))}}
+@media (max-width:680px){.totop{right:15px;bottom:calc(140px + env(safe-area-inset-bottom));width:46px;height:46px}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *{animation:none!important;transition:none!important}
