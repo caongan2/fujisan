@@ -1,0 +1,24 @@
+// Phần dùng chung cho mọi trang
+(() => {
+  // Menu trên điện thoại
+  const top = document.querySelector('.top'), menu = document.querySelector('.menu');
+  const openMenu = (on) => {
+    top.classList.toggle('open', on);
+    menu.setAttribute('aria-expanded', on);
+  };
+  menu.addEventListener('click', () => openMenu(!top.classList.contains('open')));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && top.classList.contains('open')) { openMenu(false); menu.focus(); }
+  });
+  document.addEventListener('click', (e) => { if (!top.contains(e.target)) openMenu(false); });
+
+  // Đánh dấu mục đang xem trên menu
+  const links = [...document.querySelectorAll('nav a')];
+  links.forEach((a) => a.addEventListener('click', () => openMenu(false)));
+  const seen = new IntersectionObserver((list) => list.forEach((e) => {
+    if (!e.isIntersecting) return;
+    links.forEach((a) => a.hash === '#' + e.target.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+  }), { rootMargin: '-40% 0px -59% 0px' });
+  // Chỉ theo dõi các mục nằm trên trang này
+  links.filter((a) => a.getAttribute('href').startsWith('#')).forEach((a) => seen.observe(document.querySelector(a.hash)));
+})();
