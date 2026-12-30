@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Montserrat:wght@600;800&family=Alfa+Slab+One&family=Dancing+Script:wght@700&family=Lobster&family=Lora:wght@600&family=Oswald:wght@500;700&family=Pacifico&family=Patrick+Hand&family=Paytone+One&family=Playfair+Display:wght@800&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=fbd65762">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"Công ty khăn lạnh Fujisan TP Vinh","telephone":"+84904888979","address":{"@type":"PostalAddress","streetAddress":"50 đường Ngư Hải, phường Lê Mao","addressLocality":"TP Vinh","addressRegion":"Nghệ An","addressCountry":"VN"},"sameAs":["https://www.facebook.com/profile.php?id=100087755190132"]}
 </script>
@@ -66,9 +66,9 @@
       <canvas id="pkCanvas" width="1100" height="558" hidden></canvas>
       <svg class="packet" id="packet" viewBox="0 0 1000 507" role="img" aria-labelledby="packetTitle">
         <title id="packetTitle">Gói khăn lạnh in tên quán của bạn</title>
-        <image id="pkArt" href="images/goi-ps-xanh.webp" width="1000" height="507"/>
-        <text class="pk-name" id="pkName" x="459" y="290">TÊN QUÁN CỦA BẠN</text>
-        <text class="pk-line" id="pkLine" x="459" y="345">Địa chỉ hoặc số điện thoại</text>
+        <image id="pkArt" href="images/goi-sv-xanh.webp" width="1000" height="507"/>
+        <text class="pk-name" id="pkName" x="552" y="292" style="fill:url(#vang)">Fujisan Việt Nam</text>
+        <text class="pk-line" id="pkLine" x="552" y="350" style="fill:#f0cf85">50 Ngư Hải - TP Vinh</text>
       </svg>
 
       </div>
@@ -88,7 +88,7 @@
             <option value="Alfa Slab One" style="font-family:'Alfa Slab One'">Khối, chắc</option>
             <option value="Lobster" style="font-family:'Lobster'">Nghệ thuật</option>
             <option value="Pacifico" style="font-family:'Pacifico'">Mềm mại</option>
-            <option value="Dancing Script" style="font-family:'Dancing Script'">Viết tay</option>
+            <option value="Dancing Script" selected style="font-family:'Dancing Script'">Viết tay</option>
           </select>
         </div>
         <div class="field">
@@ -100,17 +100,17 @@
             <option value="Montserrat" style="font-family:'Montserrat'">Hiện đại</option>
             <option value="Lora" style="font-family:'Lora'">Cổ điển</option>
             <option value="Oswald" style="font-family:'Oswald'">Cao, gọn</option>
-            <option value="Patrick Hand" style="font-family:'Patrick Hand'">Viết tay</option>
+            <option value="Patrick Hand" selected style="font-family:'Patrick Hand'">Viết tay</option>
             <option value="Dancing Script" style="font-family:'Dancing Script'">Bay bướm</option>
           </select>
         </div>
         <fieldset>
           <legend><svg class="ic" aria-hidden="true"><use href="#i-pack"/></svg>Kiểu bao bì</legend>
           <div class="picks">
-            <label class="pick"><input type="radio" name="kieu" value="ps" checked><img src="images/goi-ps-xanh.webp" width="1100" height="558" alt=""><span>Phú Sĩ</span></label>
+            <label class="pick"><input type="radio" name="kieu" value="ps"><img src="images/goi-ps-xanh.webp" width="1100" height="558" alt=""><span>Phú Sĩ</span></label>
             <label class="pick"><input type="radio" name="kieu" value="hv"><img src="images/goi-hv-xanh.webp" width="1100" height="558" alt=""><span>Hoa vàng</span></label>
             <label class="pick"><input type="radio" name="kieu" value="ad"><img src="images/goi-ad-xanh.webp" width="1100" height="558" alt=""><span>Anh đào</span></label>
-            <label class="pick"><input type="radio" name="kieu" value="sv"><img src="images/goi-sv-xanh.webp" width="1100" height="558" alt=""><span>Sóng vàng</span></label>
+            <label class="pick"><input type="radio" name="kieu" value="sv" checked><img src="images/goi-sv-xanh.webp" width="1100" height="558" alt=""><span>Sóng vàng</span></label>
           </div>
           <div class="picks picks--them" id="mauKhac">
             <label class="pick"><input type="radio" name="kieu" value="m1"><img src="images/goi-m1-xanh.webp" width="1100" height="558" loading="lazy" alt=""><span>Núi tuyết</span></label>
@@ -129,16 +129,16 @@
         <fieldset>
           <legend><svg class="ic" aria-hidden="true"><use href="#i-color"/></svg>Màu bao</legend>
           <div class="colors">
-            <label class="sw"><input type="radio" name="mau" value="0" checked><i style="background:#1668b0"></i><span>Xanh dương</span></label>
+            <label class="sw"><input type="radio" name="mau" value="0"><i style="background:#1668b0"></i><span>Xanh dương</span></label>
             <label class="sw"><input type="radio" name="mau" value="1"><i style="background:#1c8f6d"></i><span>Xanh ngọc</span></label>
             <label class="sw"><input type="radio" name="mau" value="2"><i style="background:#6a4bc0"></i><span>Tím</span></label>
             <label class="sw"><input type="radio" name="mau" value="3"><i style="background:#b8457a"></i><span>Hồng</span></label>
-            <label class="sw sw--own"><input type="radio" name="mau" value="tu-chon" aria-controls="tuchon"><i id="ownDot"></i><span>Tự chọn</span></label>
+            <label class="sw sw--own"><input type="radio" name="mau" value="tu-chon" checked aria-controls="tuchon"><i id="ownDot"></i><span>Tự chọn</span></label>
           </div>
           <div class="own" id="tuchon" hidden>
-            <label>Màu<input class="r-hue" id="hue" type="range" min="0" max="359" value="205"></label>
-            <label>Độ tươi<input class="r-sat" id="sat" type="range" min="0" max="100" value="85"></label>
-            <label>Sáng tối<input class="r-val" id="val" type="range" min="8" max="92" value="60"></label>
+            <label>Màu<input class="r-hue" id="hue" type="range" min="0" max="359" value="352"></label>
+            <label>Độ tươi<input class="r-sat" id="sat" type="range" min="0" max="100" value="91"></label>
+            <label>Sáng tối<input class="r-val" id="val" type="range" min="8" max="92" value="65"></label>
             <output id="hex" for="hue sat val"></output>
           </div>
         </fieldset>
@@ -308,7 +308,7 @@
   <a class="quick__zalo" aria-label="Chat Zalo" href="https://zalo.me/0904888979" target="_blank" rel="noopener"><b>Zalo</b></a>
   <a class="quick__call" href="tel:+84904888979" aria-label="Gọi điện 0904 888 979"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></a>
 </div>
-<script src="menu.js"></script>
-<script src="script.js"></script>
+<script src="menu.js?v=a1440b08"></script>
+<script src="script.js?v=5c2a2603"></script>
 </body>
 </html>

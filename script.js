@@ -207,8 +207,11 @@
     const nameFont = $('chuTen').value, lineFont = $('chuDong2').value;
     const [nw, nk, upper, drop = 0] = NAME_FONTS[nameFont], [lw, lk] = LINE_FONTS[lineFont];
     line.setAttribute('y', d.y2 + drop);   // chữ có đuôi dài thì hạ dòng dưới xuống
-    const text = upper ? (ten || 'Tên quán của bạn').toLocaleUpperCase('vi') : ten || 'Tên quán của bạn';
-    const text2 = $('dong2').value.trim() || 'Địa chỉ hoặc số điện thoại';
+    // Chưa nhập gì thì hiện mẫu của Fujisan; đã nhập một ô thì ô còn lại hiện lời nhắc
+    const dong2 = $('dong2').value.trim(), blank = !ten && !dong2;
+    const shownName = ten || (blank ? 'Fujisan Việt Nam' : 'Tên quán của bạn');
+    const text = upper ? shownName.toLocaleUpperCase('vi') : shownName;
+    const text2 = dong2 || (blank ? '50 Ngư Hải - TP Vinh' : 'Địa chỉ hoặc số điện thoại');
     const write = (el, str, font, weight, size, max) => {
       el.style.fontFamily = `"${font}", "Be Vietnam Pro", sans-serif`;
       el.style.fontWeight = weight;
@@ -238,9 +241,11 @@
     status.textContent = note;
   };
 
-  let started = false;
+  let started = false, touched = false;   // touched: khách đã tự chỉnh màu
   form.addEventListener('input', (e) => {
-    if (e.target.name === 'kieu' && !isOwn()) form.elements.mau.value = '0';
+    if (e.target.name === 'mau' || e.target.type === 'range') touched = true;
+    // Màu tự chọn mặc định chỉ dành cho mẫu đầu; đổi mẫu khác thì về màu gốc của mẫu đó
+    if (e.target.name === 'kieu' && !(isOwn() && touched)) form.elements.mau.value = '0';
     // Lần đầu bấm Tự chọn thì bắt đầu từ màu đang xem
     if (e.target.name === 'mau') {
       if (isOwn() && !started) {
