@@ -21,4 +21,21 @@
   }), { rootMargin: '-40% 0px -59% 0px' });
   // Chỉ theo dõi các mục nằm trên trang này
   links.filter((a) => a.getAttribute('href').startsWith('#')).forEach((a) => seen.observe(document.querySelector(a.hash)));
+
+  // Nút lên đầu trang: hiện khi đã cuộn qua khoảng một màn hình
+  const up = document.createElement('button');
+  up.type = 'button';
+  up.className = 'totop';
+  up.title = 'Lên đầu trang';
+  up.setAttribute('aria-label', 'Lên đầu trang');
+  up.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 15 7-7 7 7"/></svg>';
+  up.addEventListener('click', () => {
+    scrollTo({ top: 0 });
+    document.querySelector('.brand').focus({ preventScroll: true });
+  });
+  document.querySelector('.quick').before(up);
+  const showUp = () => up.classList.toggle('on', scrollY > innerHeight * .8);
+  addEventListener('scroll', showUp, { passive: true });
+  addEventListener('resize', showUp);
+  showUp();
 })();
